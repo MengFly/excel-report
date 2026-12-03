@@ -1,8 +1,6 @@
 package io.github.mengfly.excel.report.exapmle.util;
 
 import cn.hutool.core.io.FileUtil;
-import cn.hutool.core.swing.DesktopUtil;
-import io.github.mengfly.excel.report.Container;
 import io.github.mengfly.excel.report.excel.ExcelReport;
 import io.github.mengfly.excel.report.excel.ExportResult;
 import io.github.mengfly.excel.report.template.DataContext;

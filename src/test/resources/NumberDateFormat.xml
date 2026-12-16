@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template xmlns="http://mengfly.github.io/excel-report/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://mengfly.github.io/excel-report/1.0.0 https://mengfly.github.io/xsd/excel-report-1.0.0.xsd"
+          name="NumberDateFormat"
+          version="1.0"
+          author="MengFly"
+          createAt="2026-12-16"
+          description="数字与日期格式展示模板（用于验证 viewer 前端预览的 dataFormat / numberFormat 格式化）">
+
+    <parameters>
+        <parameter id="numBasic" name="基础小数" type="object"/>
+        <parameter id="date" name="日期" type="object"/>
+        <parameter id="dateTime" name="日期时间" type="object"/>
+        <parameter id="chartLabels" name="图表分类" type="object"/>
+        <parameter id="chartValues" name="图表数值" type="object"/>
+    </parameters>
+
+    <sheetStyle>
+        <defaultRowHeight>22</defaultRowHeight>
+    </sheetStyle>
+
+    <styles>
+        <style id="titleStyle">
+            <fontName>微软雅黑</fontName>
+            <fontBold>true</fontBold>
+            <fontHeight>16</fontHeight>
+            <height>34</height>
+            <alignHorizontal>center</alignHorizontal>
+            <alignVertical>center</alignVertical>
+            <fillForegroundColor>#1F4E79</fillForegroundColor>
+            <fontColor>white</fontColor>
+        </style>
+
+        <style id="sectionStyle">
+            <fontName>微软雅黑</fontName>
+            <fontBold>true</fontBold>
+            <fontHeight>12</fontHeight>
+            <height>26</height>
+            <alignHorizontal>left</alignHorizontal>
+            <alignVertical>center</alignVertical>
+            <indention>1</indention>
+            <fillForegroundColor>#DCE6F1</fillForegroundColor>
+            <fontColor>#1F4E79</fontColor>
+        </style>
+
+        <style id="headStyle">
+            <fontName>微软雅黑</fontName>
+            <fontBold>true</fontBold>
+            <height>24</height>
+            <alignHorizontal>center</alignHorizontal>
+            <alignVertical>center</alignVertical>
+            <fillForegroundColor>#F2F2F2</fillForegroundColor>
+        </style>
+
+        <style id="labelStyle">
+            <fontName>微软雅黑</fontName>
+            <alignHorizontal>left</alignHorizontal>
+            <alignVertical>center</alignVertical>
+            <indention>1</indention>
+            <fontColor>#333333</fontColor>
+        </style>
+
+        <style id="valueStyle">
+            <fontName>微软雅黑</fontName>
+            <alignHorizontal>center</alignHorizontal>
+            <alignVertical>center</alignVertical>
+        </style>
+
+        <style id="noteStyle">
+            <fontName>微软雅黑</fontName>
+            <alignHorizontal>left</alignHorizontal>
+            <alignVertical>center</alignVertical>
+            <indention>1</indention>
+            <fontColor>#666666</fontColor>
+        </style>
+
+        <!-- ==================== 数字格式 ==================== -->
+        <style id="numFixed2"><dataFormat>0.00</dataFormat></style>
+        <style id="numGroup2"><dataFormat>#,##0.00</dataFormat></style>
+        <style id="numNegSection"><dataFormat>#,##0.00;[Red]-#,##0.00</dataFormat></style>
+        <style id="numParen"><dataFormat>#,##0.00;(#,##0.00);"-"</dataFormat></style>
+        <style id="numZeroDash"><dataFormat>0.00;(0.00);"-"</dataFormat></style>
+        <style id="numCondition"><dataFormat>[>=1000]#,##0.0" 高";#,##0.00" 低"</dataFormat></style>
+        <style id="numCondNeg"><dataFormat>[Red][&lt;0]-0.00;0.00</dataFormat></style>
+        <style id="numScore"><dataFormat>0.00 分</dataFormat></style>
+        <style id="numAge"><dataFormat>0岁</dataFormat></style>
+        <style id="numPercent"><dataFormat>0.00%</dataFormat></style>
+        <style id="numYen"><dataFormat>¥#,##0.00</dataFormat></style>
+        <style id="numLocaleDollar"><dataFormat>[$-409]#,##0.00</dataFormat></style>
+        <style id="numSci"><dataFormat>0.0000E+00</dataFormat></style>
+        <style id="numScaleK"><dataFormat>#,##0,</dataFormat></style>
+        <style id="numInt"><dataFormat>#,##0</dataFormat></style>
+        <style id="fmtText"><dataFormat>"编号: "@</dataFormat></style>
+
+        <!-- ==================== 日期 / 时间格式 ==================== -->
+        <style id="dateYmd"><dataFormat>yyyy-mm-dd</dataFormat></style>
+        <style id="dateCn"><dataFormat>yyyy年m月d日</dataFormat></style>
+        <style id="dateSlash"><dataFormat>yyyy/mm/dd</dataFormat></style>
+        <style id="dateShort"><dataFormat>m/d/yy</dataFormat></style>
+        <style id="dateWeek"><dataFormat>dddd, mmmm d, yyyy</dataFormat></style>
+        <style id="dateTimeFull"><dataFormat>yyyy-mm-dd hh:mm:ss</dataFormat></style>
+        <style id="dateTimeCn"><dataFormat>yyyy年m月d日 hh:mm</dataFormat></style>
+        <style id="dateTimeMs"><dataFormat>yyyy-mm-dd hh:mm:ss.000</dataFormat></style>
+        <style id="dateTimeOnly"><dataFormat>hh:mm:ss</dataFormat></style>
+        <style id="dateAmPm"><dataFormat>h:mm AM/PM</dataFormat></style>
+        <style id="dateMinuteSecond"><dataFormat>mm:ss</dataFormat></style>
+        <style id="dateElapsed"><dataFormat>[h]:mm:ss</dataFormat></style>
+        <style id="dateTimeMinute"><dataFormat>yyyy-mm-dd hh:mm</dataFormat></style>
+    </styles>
+
+    <container>
+        <VLayout>
+            <Text size="12,1" style="titleStyle" text="Excel 数字与日期格式对照（前端预览按格式串展示）"/>
+
+            <Text size="12,1" style="sectionStyle" text="一、数字格式（单元格样式 dataFormat）"/>
+            <HLayout style="headStyle">
+                <Text size="4,1" style="headStyle" text="Excel 格式串"/>
+                <Text size="4,1" style="headStyle" text="预览展示"/>
+                <Text size="4,1" style="headStyle" text="说明"/>
+            </HLayout>
+
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="0.00"/>
+                <Text size="4,1" style="valueStyle numFixed2" text="${numBasic}"/>
+                <Text size="4,1" style="noteStyle" text="保留两位小数（四舍五入）"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="#,##0.00"/>
+                <Text size="4,1" style="valueStyle numGroup2" text="${numAmount}"/>
+                <Text size="4,1" style="noteStyle" text="千分位 + 两位小数"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="#,##0.00;[Red]-#,##0.00"/>
+                <Text size="4,1" style="valueStyle numNegSection" text="${numNeg}"/>
+                <Text size="4,1" style="noteStyle" text="负数节（颜色忽略）"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="#,##0.00;(#,##0.00);&quot;-&quot;"/>
+                <Text size="4,1" style="valueStyle numParen" text="${numNeg}"/>
+                <Text size="4,1" style="noteStyle" text="括号表示负数"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="0.00;(0.00);&quot;-&quot;"/>
+                <Text size="4,1" style="valueStyle numZeroDash" text="${numZero}"/>
+                <Text size="4,1" style="noteStyle" text="零值显示短横线"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="[&gt;=1000]#,##0.0&quot; 高&quot;;#,##0.00&quot; 低&quot;"/>
+                <Text size="4,1" style="valueStyle numCondition" text="${numHigh}"/>
+                <Text size="4,1" style="noteStyle" text="条件节：&gt;=1000"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="[&gt;=1000]#,##0.0&quot; 高&quot;;#,##0.00&quot; 低&quot;"/>
+                <Text size="4,1" style="valueStyle numCondition" text="${numLow}"/>
+                <Text size="4,1" style="noteStyle" text="条件节：&lt;1000"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="[Red][&lt;0]-0.00;0.00"/>
+                <Text size="4,1" style="valueStyle numCondNeg" text="${numNeg}"/>
+                <Text size="4,1" style="noteStyle" text="条件节：负数"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="0.00 分"/>
+                <Text size="4,1" style="valueStyle numScore" text="${numScore}"/>
+                <Text size="4,1" style="noteStyle" text="小数 + 中文后缀"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="0岁"/>
+                <Text size="4,1" style="valueStyle numAge" text="${numAge}"/>
+                <Text size="4,1" style="noteStyle" text="整数 + 中文后缀"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="0.00%"/>
+                <Text size="4,1" style="valueStyle numPercent" text="${numRatio}"/>
+                <Text size="4,1" style="noteStyle" text="百分比"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="¥#,##0.00"/>
+                <Text size="4,1" style="valueStyle numYen" text="${numPrice}"/>
+                <Text size="4,1" style="noteStyle" text="货币符号前缀"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="[$-409]#,##0.00"/>
+                <Text size="4,1" style="valueStyle numLocaleDollar" text="${numPrice}"/>
+                <Text size="4,1" style="noteStyle" text="区域货币符号 $"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="0.0000E+00"/>
+                <Text size="4,1" style="valueStyle numSci" text="${numSci}"/>
+                <Text size="4,1" style="noteStyle" text="科学计数"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="#,##0,"/>
+                <Text size="4,1" style="valueStyle numScaleK" text="${numBig}"/>
+                <Text size="4,1" style="noteStyle" text="缩放：除以 1000"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="#,##0"/>
+                <Text size="4,1" style="valueStyle numInt" text="${numInt}"/>
+                <Text size="4,1" style="noteStyle" text="千分位整数"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="&quot;编号: &quot;@"/>
+                <Text size="4,1" style="valueStyle fmtText" text="${textCode}"/>
+                <Text size="4,1" style="noteStyle" text="文本节 @"/>
+            </HLayout>
+
+            <Text size="12,1" style="sectionStyle" text="二、日期 / 时间格式（dataFormat）"/>
+            <HLayout style="headStyle">
+                <Text size="4,1" style="headStyle" text="Excel 格式串"/>
+                <Text size="4,1" style="headStyle" text="预览展示"/>
+                <Text size="4,1" style="headStyle" text="说明"/>
+            </HLayout>
+
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="yyyy-mm-dd"/>
+                <Text size="4,1" style="valueStyle dateYmd" text="${date}"/>
+                <Text size="4,1" style="noteStyle" text="日期（LocalDate）"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="yyyy年m月d日"/>
+                <Text size="4,1" style="valueStyle dateCn" text="${date}"/>
+                <Text size="4,1" style="noteStyle" text="中文日期"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="yyyy/mm/dd"/>
+                <Text size="4,1" style="valueStyle dateSlash" text="${date}"/>
+                <Text size="4,1" style="noteStyle" text="斜杠日期"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="m/d/yy"/>
+                <Text size="4,1" style="valueStyle dateShort" text="${date}"/>
+                <Text size="4,1" style="noteStyle" text="短日期"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="dddd, mmmm d, yyyy"/>
+                <Text size="4,1" style="valueStyle dateWeek" text="${date}"/>
+                <Text size="4,1" style="noteStyle" text="英文星期与月份"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="yyyy-mm-dd hh:mm:ss"/>
+                <Text size="4,1" style="valueStyle dateTimeFull" text="${dateTime}"/>
+                <Text size="4,1" style="noteStyle" text="日期时间"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="yyyy年m月d日 hh:mm"/>
+                <Text size="4,1" style="valueStyle dateTimeCn" text="${dateTime}"/>
+                <Text size="4,1" style="noteStyle" text="中文日期时间"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="yyyy-mm-dd hh:mm:ss.000"/>
+                <Text size="4,1" style="valueStyle dateTimeMs" text="${dateTimeMs}"/>
+                <Text size="4,1" style="noteStyle" text="毫秒（.000）"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="hh:mm:ss"/>
+                <Text size="4,1" style="valueStyle dateTimeOnly" text="${dateTime}"/>
+                <Text size="4,1" style="noteStyle" text="仅时间"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="h:mm AM/PM"/>
+                <Text size="4,1" style="valueStyle dateAmPm" text="${dateTime}"/>
+                <Text size="4,1" style="noteStyle" text="12 小时制"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="mm:ss"/>
+                <Text size="4,1" style="valueStyle dateMinuteSecond" text="${dateTime}"/>
+                <Text size="4,1" style="noteStyle" text="分:秒（m 自动判别）"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="[h]:mm:ss"/>
+                <Text size="4,1" style="valueStyle dateElapsed" text="${duration}"/>
+                <Text size="4,1" style="noteStyle" text="累计时长（序列号 1.5）"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="yyyy-mm-dd"/>
+                <Text size="4,1" style="valueStyle dateYmd" text="${serialDate}"/>
+                <Text size="4,1" style="noteStyle" text="Excel 序列号 45000"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="yyyy-mm-dd hh:mm"/>
+                <Text size="4,1" style="valueStyle dateTimeMinute" text="${serialDateTime}"/>
+                <Text size="4,1" style="noteStyle" text="Excel 序列号 45000.5"/>
+            </HLayout>
+            <HLayout>
+                <Text size="4,1" style="labelStyle" text="yyyy-mm-dd hh:mm:ss"/>
+                <Text size="4,1" style="valueStyle dateTimeFull" text="${dateString}"/>
+                <Text size="4,1" style="noteStyle" text="ISO 日期字符串"/>
+            </HLayout>
+
+            <Text size="12,1" style="sectionStyle" text="三、图表数值轴 numberFormat"/>
+            <Chart size="12,16">
+                <Title text="图表数值轴 numberFormat=0.00 元" fontSize="14" bold="true"/>
+                <Legend position="top" overlay="false"/>
+                <Marker showVal="true"/>
+                <ChartData>
+                    <labelAxis type="category" labelAlignment="center" tickLabelPosition="nextTo">
+                        <data title="月份" valueType="value" dataList="${chartLabels}"/>
+                    </labelAxis>
+                    <valueAxis1 title="金额（元）" minimum="0" showMajorGridLines="true" numberFormat="0.00 元">
+                        <data title="销售额" type="bar" valueType="value" dataList="${chartValues}" color="#4F81BD"/>
+                    </valueAxis1>
+                </ChartData>
+            </Chart>
+        </VLayout>
+    </container>
+</template>
